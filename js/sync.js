@@ -79,6 +79,7 @@ class SyncManager {
 const mainSync = new SyncManager('drivestream-sync.json');
 const recentSync = new SyncManager('drivestream-recent.json');
 const stateSync = new SyncManager('drivestream-state.json');
+const metaSync = new SyncManager('drivestream-meta.json');
 
 // ─── Main Library Sync (Playlists, Likes, Shared) ──────────
 async function buildMainPayload() {
@@ -146,6 +147,59 @@ async function applyMainData(remote) {
   }
 }
 
+// ─── Metadata Library Sync ──────────
+async function buildMetaPayload() {
+  const songs = await idbGetAllSongs();
+  
+  // Clone to avoid modifying the DB objects directly
+  let payloadSongs = songs.map(s => ({ ...s }));
+  let payloadStr = JSON.stringify({ version: 1, songs: payloadSongs });
+  
+  // Drive API multipart/media upload limit is 5MB. 
+  // If the payload is too large, strip coverArt to save massive space.
+  if (payloadStr.length > 4.5 * 1024 * 1024) {
+    log('Metadata payload too large, stripping cover arts for cloud backup.', 'warn');
+    payloadSongs = songs.map(s => {
+      const copy = { ...s };
+      delete copy.coverArt; // Remove heavy base64 strings
+      return copy;
+    });
+    payloadStr = JSON.stringify({ version: 1, songs: payloadSongs });
+  }
+  
+  return JSON.parse(payloadStr);
+}
+
+async function applyMetaData(remote) {
+  if (!remote || !remote.version || !remote.songs) return;
+  const localSongs = await idbGetAllSongs();
+  const localMap = new Map(localSongs.map(s => [s.fileId, s]));
+  let changed = 0;
+
+  for (const remoteSong of remote.songs) {
+    const local = localMap.get(remoteSong.fileId);
+    if (!local) {
+      // It's a new song from another device!
+      await idbPutSong(remoteSong);
+      changed++;
+    } else {
+      // Merge metadata changes (prioritize local coverArt if remote stripped it)
+      let updated = false;
+      if (remoteSong.title && remoteSong.title !== local.title) { local.title = remoteSong.title; updated = true; }
+      if (remoteSong.artist && remoteSong.artist !== local.artist) { local.artist = remoteSong.artist; updated = true; }
+      if (remoteSong.album && remoteSong.album !== local.album) { local.album = remoteSong.album; updated = true; }
+      if (remoteSong.duration && !local.duration) { local.duration = remoteSong.duration; updated = true; }
+      if (remoteSong.coverArt && !local.coverArt) { local.coverArt = remoteSong.coverArt; updated = true; }
+      if (updated) { await idbPutSong(local); changed++; }
+    }
+  }
+
+  if (changed > 0) {
+    log(`Sync: restored metadata for ${changed} songs from cloud.`, 'ok');
+    emit('ds:library-updated');
+  }
+}
+
 // ─── Recent History Sync ──────────
 async function buildRecentPayload() {
   const songs = await idbGetAllSongs();
@@ -195,6 +249,13 @@ export async function pullSync() {
       if (remote) { await applyMainData(remote); log('✓ Main sync applied.', 'ok'); }
       else { log('Main sync: no changes (up to date).'); }
     }
+    // Pull Meta
+    id = await metaSync.findSyncFile();
+    if (id) {
+      const remote = await metaSync.readSyncFile();
+      if (remote) { await applyMetaData(remote); log('✓ Metadata synced.', 'ok'); }
+      else { log('Meta sync: no changes.'); }
+    }
     // Pull Recent
     id = await recentSync.findSyncFile();
     if (id) {
@@ -222,6 +283,13 @@ export async function pushSync() {
     if (!mainSync.syncFileId) await mainSync.findSyncFile();
     if (!mainSync.syncFileId) await mainSync.createSyncFile(payload);
     else await mainSync.writeSyncFile(payload);
+    
+    // Push Meta
+    log('Sync: pushing metadata…');
+    const metaPayload = await buildMetaPayload();
+    if (!metaSync.syncFileId) await metaSync.findSyncFile();
+    if (!metaSync.syncFileId) await metaSync.createSyncFile(metaPayload);
+    else await metaSync.writeSyncFile(metaPayload);
     pill();
     log('✓ Main sync pushed.', 'ok');
   } catch(e) { log('pushSync error: ' + e.message, 'err'); }
