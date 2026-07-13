@@ -1,0 +1,115 @@
+/* ═══════════════════════════════════════════════════════════════
+   TOKENS.CSS — Design tokens, resets, fonts, base body styles
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700&family=JetBrains+Mono:wght@400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Tint Properties for Smooth Animation ─── */
+@property --tint-glow { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --tint-accent { syntax: '<color>'; inherits: true; initial-value: #1db954; }
+@property --bg-surface-tint { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --tint { syntax: '<color>'; inherits: true; initial-value: transparent; }
+
+:root {
+  /* ─── Base palette ─── */
+  --bg-h:       var(--tint-h, 223);
+  --bg-s:       calc(var(--tint-s, 100%) * 0.2);
+  --bg-deep:    hsl(var(--bg-h), var(--bg-s), 6%);
+  --bg-surface: hsl(var(--bg-h), var(--bg-s), 11%);
+  --bg-raised:  hsl(var(--bg-h), var(--bg-s), 15%);
+  --bg-hover:   hsl(var(--bg-h), var(--bg-s), 19%);
+  --border:     hsl(var(--bg-h), var(--bg-s), 20%);
+  --text:       #e8eaf0;
+  --text-muted: #6b7280;
+  --accent:     var(--tint-accent, #1db954);
+  --accent-dim: var(--tint-glow, #15883d);
+  --red:        #ef4444;
+  --radius:     12px;
+  --radius-sm:  8px;
+
+  /* ─── Adaptive glassmorphism ─── */
+  --glass-bg:          rgba(20, 20, 20, 0.82);
+  --glass-border:      rgba(255, 255, 255, 0.08);
+  --glass-shadow:      0 8px 32px rgba(0,0,0,0.45);
+  --glass-blur:        blur(18px);
+}
+
+html[data-theme="light"] {
+  --bg-s:       calc(var(--tint-s, 100%) * 0.4);
+  --bg-deep:    hsl(var(--bg-h), var(--bg-s), 98%);
+  --bg-surface: hsl(var(--bg-h), var(--bg-s), 95%);
+  --bg-raised:  hsl(var(--bg-h), var(--bg-s), 92%);
+  --bg-hover:   hsl(var(--bg-h), var(--bg-s), 88%);
+  --border:     hsl(var(--bg-h), var(--bg-s), 85%);
+  --text:       hsl(var(--bg-h), 20%, 15%);
+  --text-muted: hsl(var(--bg-h), 15%, 45%);
+  --neo-raised: 6px 6px 14px rgba(0,0,0,0.14), -4px -4px 10px rgba(255,255,255,0.7);
+  --neo-inset:  inset 4px 4px 8px rgba(0,0,0,0.14), inset -3px -3px 6px rgba(255,255,255,0.7);
+  --neo-subtle: 3px 3px 7px rgba(0,0,0,0.08), -2px -2px 5px rgba(255,255,255,0.6);
+  --neo-btn:    4px 4px 10px rgba(0,0,0,0.14), -3px -3px 8px rgba(255,255,255,0.8);
+  --neo-btn-active: inset 3px 3px 6px rgba(0,0,0,0.14), inset -2px -2px 4px rgba(255,255,255,0.5);
+  /* Light mode glass: soft white frosted pane */
+  --glass-bg:      rgba(255, 255, 255, 0.72);
+  --glass-border:  rgba(0, 0, 0, 0.08);
+  --glass-shadow:  0 8px 32px rgba(0,0,0,0.12);
+}
+
+:root {
+  /* ─── Neumorphic shadows ─── */
+  --neo-raised: 6px 6px 14px rgba(0,0,0,0.55), -4px -4px 10px rgba(255,255,255,0.025);
+  --neo-inset:  inset 4px 4px 8px rgba(0,0,0,0.5), inset -3px -3px 6px rgba(255,255,255,0.025);
+  --neo-subtle: 3px 3px 7px rgba(0,0,0,0.35), -2px -2px 5px rgba(255,255,255,0.02);
+  --neo-btn:    4px 4px 10px rgba(0,0,0,0.5), -3px -3px 8px rgba(255,255,255,0.025);
+  --neo-btn-active: inset 3px 3px 6px rgba(0,0,0,0.5), -2px -2px 4px rgba(255,255,255,0.02);
+
+  /* ─── Dynamic tint (overridden by tint.js) ─── */
+  --tint-h: 145;
+  --tint-s: 50%;
+  --tint-l: 20%;
+  --tint: hsl(var(--tint-h), var(--tint-s), var(--tint-l));
+  --tint-glow: hsla(var(--tint-h), var(--tint-s), 40%, 0.12);
+  --tint-accent: hsl(var(--tint-h), 55%, 55%);
+
+  /* ─── Typography ─── */
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ─── Layout ─── */
+  --sidebar-w: 220px;
+  --player-h: 84px;
+  --mobile-tab-h: 56px;
+}
+
+html { font-size: 16px; height: 100%; }
+body {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: var(--font-body);
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  background-image: radial-gradient(ellipse at top left, var(--tint-glow), transparent 60%);
+  opacity: 1;
+  z-index: -1;
+}
+
+:root {
+  transition: --tint-glow 1s ease-out, --tint-accent 1s ease-out, --bg-surface-tint 1s ease-out, --tint 1s ease-out;
+}
+
+/* ─── Scrollbars ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-raised); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border); }

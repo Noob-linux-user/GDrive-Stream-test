@@ -1,0 +1,42 @@
+<!-- ═══ LYRICS DRAWER (DESKTOP) ═══ -->
+<div id="lyrics-drawer" class="queue-drawer">
+  <div class="queue-header" style="justify-content: space-between;">
+    <h3>Lyrics</h3>
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <div class="lyrics-controls" style="position: relative;">
+        <button class="btn-lyric-settings btn" style="background:none; border:none; color:var(--text-muted); padding:0.4rem; cursor:pointer;" title="Lyrics Settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+        <div class="lyric-settings-menu context-menu" style="display:none; top: 30px; right: 0; min-width: 220px; z-index: 100;">
+          <div style="padding: 0.5rem; color: var(--text-muted); font-size: 0.8rem; text-align: center; border-bottom: 1px solid var(--border);">Lyrics Settings</div>
+          <div style="padding: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Auto-Sync</span>
+              <button class="btn-lyric-mode btn active-mode" style="font-size:0.75rem; padding:0.2rem 0.6rem; border-radius: 20px;">Enabled</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Source</span>
+              <select class="lyric-source-select" style="background: var(--bg-deep); border: 1px solid var(--border); color: var(--text); border-radius: 4px; padding: 0.3rem; font-size: 0.8rem; width: 120px; cursor: pointer;">
+                <option value="auto">Auto</option>
+                <option value="lrclib">LRCLIB (Sync)</option>
+                <option value="ovh">Ovh (Plain)</option>
+              </select>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Offset</span>
+              <div style="display:flex; gap: 0.3rem; align-items: center;">
+                <button class="btn-lyric-back btn" style="font-size:0.8rem; padding:0.2rem 0.5rem;">-</button>
+                <span class="lyric-offset-display" style="font-size:0.85rem; font-family: monospace; width: 40px; text-align: center;">0.0s</span>
+                <button class="btn-lyric-fwd btn" style="font-size:0.8rem; padding:0.2rem 0.5rem;">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="queue-close" id="lyrics-close" style="position:static;">&times;</button>
+    </div>
+  </div>
+  <div id="desktop-lyrics-container" class="lyrics-container" style="padding: 1rem; overflow-y: auto;">
+    <div class="lyrics-placeholder">Loading lyrics...</div>
+  </div>
+</div>

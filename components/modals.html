@@ -1,0 +1,151 @@
+<!-- ═══ BIO EDIT MODAL ═══ -->
+<div id="bio-edit-modal" class="modal">
+  <div class="modal-content" style="max-width: 500px">
+    <button class="modal-close" id="bio-edit-close">&times;</button>
+    <h3 class="modal-title">Edit Biography & Art</h3>
+    <div style="margin-bottom: 1rem;">
+      <label style="display:block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.3rem;">Custom Image URL (Optional)</label>
+      <input type="text" id="bio-edit-img" class="settings-input" placeholder="https://..." style="width:100%; padding:0.6rem; background:var(--bg-hover); border:1px solid var(--border); color:var(--text); border-radius:4px;">
+    </div>
+    <div style="margin-bottom: 1rem;">
+      <label style="display:block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.3rem;">Biography</label>
+      <textarea id="bio-edit-text" class="settings-input" rows="5" style="width:100%; padding:0.6rem; background:var(--bg-hover); border:1px solid var(--border); color:var(--text); border-radius:4px; font-family:var(--font-body);"></textarea>
+    </div>
+    <div style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+      <input type="checkbox" id="bio-edit-lock" checked>
+      <label for="bio-edit-lock" style="font-size: 0.85rem; color: var(--text);">Lock this data (prevent Wikipedia from overwriting)</label>
+    </div>
+    <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+      <button class="btn" id="btn-bio-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-bio-save">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CACHE MANAGER MODAL ═══ -->
+<div id="cache-manager-modal" class="modal">
+  <div class="modal-content" style="max-width: 500px">
+    <button class="modal-close" id="cache-manager-close">&times;</button>
+    <h3 class="modal-title">Cached Audio Files</h3>
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">These songs are currently downloaded to your device for fast offline playback.</p>
+    <div id="cache-manager-list" style="max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem;">
+      <div style="text-align: center; color: var(--text-muted); padding: 1rem;">Loading cached songs...</div>
+    </div>
+    <div style="display: flex; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 1rem;">
+      <button class="btn btn-danger" id="btn-delete-selected-cache" disabled>Delete Selected</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DETAILS MODAL ═══ -->
+<div id="details-modal" class="modal">
+  <div class="modal-content">
+    <button class="modal-close" id="modal-close">&times;</button>
+    <h3 class="modal-title">Song Details</h3>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══ PLAYLIST MODAL ═══ -->
+<div id="playlist-modal" class="modal">
+  <div class="modal-content" style="max-width: 400px">
+    <button class="modal-close" id="playlist-modal-close">&times;</button>
+    <h3 class="modal-title">Add to Playlist</h3>
+    <div id="playlist-modal-body">
+      <div id="playlist-list-modal" style="margin-bottom: 1rem; max-height: 200px; overflow-y: auto;"></div>
+      <div style="display:flex; gap:0.5rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+        <input type="text" id="new-playlist-name" placeholder="New playlist name..." style="flex:1; padding: 0.5rem; background: var(--bg-deep); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius-sm);" />
+        <button class="btn btn-primary" id="btn-create-playlist" style="padding: 0.5rem 1rem;">Create</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EDIT METADATA MODAL ═══ -->
+<div id="edit-meta-modal" class="modal">
+  <div class="modal-content" style="max-width: 450px">
+    <button class="modal-close" id="edit-meta-close">&times;</button>
+    <h3 class="modal-title">Edit Metadata</h3>
+    
+    <div style="display:flex; justify-content:space-between; gap:0.5rem; margin-top: 1rem;">
+      <button class="btn btn-primary" id="btn-edit-autofill" style="padding: 0.5rem 0.8rem; font-size: 0.8rem;">✨ Auto Fill</button>
+      <button class="btn" id="btn-edit-upload-art" style="padding: 0.5rem 0.8rem; font-size: 0.8rem;">🖼️ Custom Art</button>
+    </div>
+    
+    <div style="display:flex; gap: 1rem; margin-top: 1rem;">
+      <div style="width: 100px; height: 100px; flex-shrink: 0; background: var(--bg-deep); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <img id="edit-meta-cover-preview" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;" alt="Cover" />
+        <span id="edit-meta-cover-ph" style="font-size: 2rem; color: var(--text-muted);">♪</span>
+      </div>
+      <div style="flex: 1; display:flex; flex-direction:column; gap:0.75rem;">
+        <div><label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:0.25rem;">Title</label><input type="text" id="edit-meta-title" style="background:var(--bg-deep); border:1px solid var(--border); color:var(--text); border-radius:4px; width:100%; padding:0.5rem;" /></div>
+        <div><label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:0.25rem;">Artist</label><input type="text" id="edit-meta-artist" style="background:var(--bg-deep); border:1px solid var(--border); color:var(--text); border-radius:4px; width:100%; padding:0.5rem;" /></div>
+      </div>
+    </div>
+    
+    <div style="display:flex; flex-direction:column; gap:0.75rem; margin-top: 0.75rem;">
+      <div><label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:0.25rem;">Album</label><input type="text" id="edit-meta-album" style="background:var(--bg-deep); border:1px solid var(--border); color:var(--text); border-radius:4px; width:100%; padding:0.5rem;" /></div>
+      <div style="display:flex; gap:1rem;">
+        <div style="flex:1"><label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:0.25rem;">Track #</label><input type="number" id="edit-meta-track" style="background:var(--bg-deep); border:1px solid var(--border); color:var(--text); border-radius:4px; width:100%; padding:0.5rem;" /></div>
+        <div style="flex:1"><label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:0.25rem;">Year</label><input type="text" id="edit-meta-year" style="background:var(--bg-deep); border:1px solid var(--border); color:var(--text); border-radius:4px; width:100%; padding:0.5rem;" /></div>
+      </div>
+      <button class="btn btn-primary" id="btn-save-meta" style="margin-top: 0.5rem; justify-content:center; padding:0.75rem;">Save Changes</button>
+    </div>
+  </div>
+</div>
+<!-- ═══ SONG SELECT MODAL (Bulk Add to Playlist) ═══ -->
+<div id="song-select-modal" class="modal">
+  <div class="modal-content" style="max-width: 500px;">
+    <button class="modal-close" id="song-select-close">&times;</button>
+    <h3 class="modal-title" style="margin-bottom: 1rem;">Add Songs</h3>
+    <input type="text" id="song-select-search" placeholder="Search songs..." style="width: 100%; margin-bottom: 1rem; padding: 0.75rem; background: var(--bg-deep); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius-sm);">
+    <div id="song-select-list" class="queue-list" style="max-height: 50vh; overflow-y: auto; margin-bottom: 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.5rem;"></div>
+    <button id="btn-song-select-done" class="btn btn-primary" style="width: 100%; justify-content: center;">Done</button>
+  </div>
+</div>
+
+<!-- ═══ CUSTOM PROMPT MODAL ═══ -->
+<div id="prompt-modal" class="modal" style="z-index: 300;">
+  <div class="modal-content" style="max-width: 400px; padding: 1.5rem;">
+    <h3 class="modal-title" id="prompt-title" style="margin-bottom: 1rem; border-bottom: none; padding-bottom: 0;"></h3>
+    <input type="text" id="prompt-input" style="width: 100%; margin-bottom: 1.5rem; padding: 0.75rem; background: var(--bg-deep); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius-sm);" autocomplete="off">
+    <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+      <button id="prompt-btn-cancel" class="btn" style="padding: 0.6rem 1rem;">Cancel</button>
+      <button id="prompt-btn-ok" class="btn btn-primary" style="padding: 0.6rem 1rem;">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CUSTOM CONFIRM MODAL ═══ -->
+<div id="confirm-modal" class="modal" style="z-index: 300;">
+  <div class="modal-content" style="max-width: 400px; padding: 1.5rem;">
+    <h3 class="modal-title" id="confirm-title" style="margin-bottom: 1.5rem; border-bottom: none; padding-bottom: 0;"></h3>
+    <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+      <button id="confirm-btn-cancel" class="btn" style="padding: 0.6rem 1rem;">Cancel</button>
+      <button id="confirm-btn-ok" class="btn btn-primary" style="padding: 0.6rem 1rem;">Yes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTEXT MENU ═══ -->
+<div id="context-menu" class="context-menu" style="display:none">
+  <div class="cm-item" id="cm-play-next">Play Next</div>
+  <div class="cm-item" id="cm-queue">Add to Queue (Last)</div>
+  <div class="cm-item" id="cm-playlist" style="border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 2px; padding-bottom: 6px;">Add to Playlist...</div>
+  <div class="cm-item" id="cm-goto-artist">Go to Artist</div>
+  <div class="cm-item" id="cm-goto-album" style="border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 2px; padding-bottom: 6px;">Go to Album</div>
+  <div class="cm-item" id="cm-download">Download for Offline</div>
+  <div class="cm-item" id="cm-refresh-meta">Refresh Metadata</div>
+  <div class="cm-item" id="cm-revert-original">Revert to Original</div>
+  <div class="cm-item" id="cm-edit-meta">Edit Metadata...</div>
+  <div class="cm-item" id="cm-hide-library" style="border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 2px; padding-bottom: 6px;">Hide from Library Play</div>
+  <div class="cm-item" id="cm-share">Share Link...</div>
+  <div class="cm-item" id="cm-details">Details</div>
+</div>
+
+<!-- ═══ QUEUE CONTEXT MENU ═══ -->
+<div id="queue-context-menu" class="context-menu" style="display:none">
+  <div class="cm-item" id="qcm-play-next">Play Next</div>
+  <div class="cm-item" id="qcm-move-bottom">Move to Bottom</div>
+  <div class="cm-item" id="qcm-remove" style="color: var(--red); border-top: 1px solid rgba(255,255,255,0.05); margin-top: 2px; padding-top: 6px;">Remove from Queue</div>
+</div>

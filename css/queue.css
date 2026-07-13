@@ -1,0 +1,110 @@
+/* ═══════════════════════════════════════════════════════════════
+   QUEUE.CSS — Queue drawer, queue items, song row action buttons
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Queue Drawer ─── */
+.queue-drawer {
+  position: fixed;
+  top: 0;
+  right: -380px;
+  width: 360px;
+  height: calc(100vh - var(--player-h));
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-left: 1px solid var(--glass-border);
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -4px 0 20px rgba(0,0,0,0.3);
+}
+.queue-drawer.open { right: 0; }
+
+.queue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.queue-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.queue-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+.queue-close:hover { color: var(--text); }
+
+.queue-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+.queue-section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.75rem 1rem 0.25rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Queue Items ─── */
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.queue-item:hover { background: rgba(255,255,255,0.035); }
+.queue-item .qi-art {
+  width: 36px; height: 36px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--bg-raised);
+  flex-shrink: 0;
+}
+.queue-item .qi-art-ph {
+  width: 36px; height: 36px;
+  border-radius: 4px;
+  background: var(--bg-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.queue-item .qi-info { flex: 1; min-width: 0; }
+.queue-item .qi-title { font-size: 0.82rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.queue-item .qi-artist { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.queue-item .qi-remove {
+  background: none; border: none; color: var(--text-muted);
+  cursor: pointer; font-size: 1rem; padding: 0.2rem; opacity: 0.35;
+  transition: opacity 0.15s, color 0.15s;
+}
+.queue-item:hover .qi-remove { opacity: 1; }
+.queue-item .qi-remove:hover { color: var(--red); opacity: 1; }
+
+/* ─── Song row action buttons ─── */
+.sr-queue-btn, .sr-menu-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 0.25rem; opacity: 0.35; transition: opacity 0.15s, color 0.15s; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.song-row:hover .sr-queue-btn, .song-row:hover .sr-menu-btn { opacity: 1; }
+.sr-queue-btn:hover, .sr-menu-btn:hover { color: var(--accent); opacity: 1; }
+.sr-queue-btn svg, .sr-menu-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+/* ─── Responsive ─── */
+@media (max-width: 899px) {
+  .queue-drawer { width: 100%; right: -100%; }
+}
